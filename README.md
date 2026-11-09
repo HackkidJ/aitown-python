@@ -15,5 +15,3 @@
 2.在项目根目录下运行
    ```bash
    python manage.py runserver 
-
-指令运行服务器
