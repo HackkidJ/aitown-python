@@ -13,4 +13,6 @@
    ```bash
    pip install -r requirements.txt
 2.在项目根目录下使用
-python manage.py runserver 指令运行服务器
+   ```bash
+   python manage.py runserver 
+指令运行服务器
