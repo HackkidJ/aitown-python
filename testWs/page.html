@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket测试</title>
+</head>
+<body>
+    <h2>AI小镇WebSocket测试</h2>
+    <div id="status">🔄 正在连接...</div>
+    <div id="messages"></div>
+    
+    <script>
+        const ws = new WebSocket('ws://localhost:8000/ws/agents/downtown/');
+        const statusDiv = document.getElementById('status');
+        const messagesDiv = document.getElementById('messages');
+        
+        ws.onopen = function() {
+            statusDiv.innerHTML = '✅ 已连接';
+            statusDiv.style.color = 'green';
+            
+            // 发送请求智能体列表
+            ws.send(JSON.stringify({
+                type: 'request_agent_list'
+            }));
+            
+            // 3秒后订阅特定智能体
+            setTimeout(() => {
+                ws.send(JSON.stringify({
+                    type: 'subscribe_agent',
+                    agent_id: 'agent_001'
+                }));
+            }, 3000);
+        };
+        
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            messagesDiv.innerHTML += '<div>📥 ' + JSON.stringify(data) + '</div>';
+        };
+        
+        ws.onclose = function() {
+            statusDiv.innerHTML = '❌ 已断开';
+            statusDiv.style.color = 'red';
+        };
+        
+        ws.onerror = function(error) {
+            statusDiv.innerHTML = '⚠️ 错误';
+            messagesDiv.innerHTML += '<div style="color:red">错误: ' + error + '</div>';
+        };
+    </script>
+</body>
+</html>
