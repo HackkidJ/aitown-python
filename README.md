@@ -12,7 +12,8 @@
 1. 进入项目目录，安装依赖：
    ```bash
    pip install -r requirements.txt
-2.在项目根目录下使用
+2.在项目根目录下运行
    ```bash
    python manage.py runserver 
+
 指令运行服务器
